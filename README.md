@@ -189,9 +189,9 @@ Fonte: `notebooks/06_semestre_anterior_saida.ipynb` (issue #9).
 
 Comparamos o **último semestre cursado antes da primeira saída** com os semestres de **colegas do mesmo semestre e curso** que ainda não tinham tido saída naquele momento. A comparação vale para os 1.850 alunos com saída que cursaram pelo menos um semestre antes de sair (54,0% dos alunos com saída); os demais saíram já no primeiro semestre em que aparecem na base.
 
-- **CRE do semestre:** mediana 21,3 antes da saída, contra 63,0 entre os colegas. Comparado com um colega, o aluno que depois sai tem 86% de chance de ter CRE menor.
-- **CRE acumulado:** mediana 31,7 contra 60,8 (84% de chance de ser menor).
-- **Frequência:** mediana 85,0% contra 93,9% (76% de chance de ser menor).
+- **CRE do semestre:** mediana 21,3 antes da saída, contra 63,0 entre os colegas. Comparado com um colega, o aluno que depois sai tem 86% de chance de ter CRE estritamente menor (os empates são 0,4% das comparações).
+- **CRE acumulado:** mediana 31,7 contra 60,8 (84% de chance de ser estritamente menor; empates abaixo de 0,1%).
+- **Frequência:** mediana 85,0% contra 93,9% (76% de chance de ser estritamente menor; empates em 0,6%).
 - **Disciplinas com mais de 25% de faltas:** pelo menos uma em 43,4% dos semestres antes da saída, contra 10,4% entre os colegas.
 - **Reprovações:** pelo menos uma em 77,9% dos semestres antes da saída, contra 47,4%.
 - **Retiradas de disciplina:** diferença pequena, 24,0% contra 17,0%.

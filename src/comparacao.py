@@ -18,7 +18,6 @@ Regras:
 
 import numpy as np
 import pandas as pd
-from scipy.stats import mannwhitneyu
 
 
 CELULA = ["ANOSEMESTRE_ORD", "SIGLACURSO"]
@@ -117,31 +116,54 @@ def _pesos_da_variavel(saida, comparacao, coluna):
     return s, c.assign(GRUPO_PESO=peso)
 
 
-def probabilidade_superioridade(saida, comparacao, coluna):
-    """Chance de um aluno com saída ter valor maior que um colega do mesmo semestre e curso.
+def probabilidades_pareadas(saida, comparacao, coluna) -> dict:
+    """Comparando um aluno com saída e um colega do mesmo semestre e curso, a chance de o
+    valor do aluno com saída ser menor, igual ou maior que o do colega.
 
-    É a estatística U de Mann-Whitney dividida por n1 × n2, calculada dentro de
-    cada célula e combinada com peso igual ao número de alunos com saída na
-    célula. 0,5 = sem diferença; abaixo de 0,5 = o grupo com saída tende a ter
-    valores menores. Empates contam meio.
+    Calculada dentro de cada célula, sobre todos os pares (aluno com saída,
+    colega), e combinada com peso igual ao número de alunos com saída na
+    célula. As três chances somam 1.
     """
     s, c = _pesos_da_variavel(saida, comparacao, coluna)
-    total, peso_total = 0.0, 0
+    totais = np.zeros(3)
+    peso_total = 0
+    colegas = {celula: grupo[coluna].to_numpy(dtype=float) for celula, grupo in c.groupby(CELULA)}
     for celula, grupo_s in s.groupby(CELULA):
         x = grupo_s[coluna].to_numpy(dtype=float)
-        y = c.loc[(c[CELULA[0]] == celula[0]) & (c[CELULA[1]] == celula[1]), coluna].to_numpy(dtype=float)
-        u = mannwhitneyu(x, y, alternative="two-sided").statistic
-        total += len(x) * u / (len(x) * len(y))
+        y = np.sort(colegas[celula])
+        abaixo = np.searchsorted(y, x, side="left")   # colegas com valor menor que x
+        ate = np.searchsorted(y, x, side="right")     # colegas com valor menor ou igual a x
+        pares = len(x) * len(y)
+        menor = (len(y) - ate).sum() / pares          # x < colega
+        empate = (ate - abaixo).sum() / pares
+        maior = abaixo.sum() / pares                  # x > colega
+        totais += len(x) * np.array([menor, empate, maior])
         peso_total += len(x)
-    return total / peso_total
+    menor, empate, maior = totais / peso_total
+    return {"menor": menor, "empate": empate, "maior": maior}
+
+
+def probabilidade_superioridade(saida, comparacao, coluna):
+    """Probabilidade de superioridade: P(maior) + P(empate) / 2.
+
+    Equivale à estatística U de Mann-Whitney dividida por n1 × n2 (empates
+    contam meio), por célula e combinada como em probabilidades_pareadas().
+    0,5 = sem diferença; abaixo de 0,5 = o grupo com saída tende a ter valores
+    menores. Para frases do tipo "chance de ser menor", use P(menor) de
+    probabilidades_pareadas(), que não inclui os empates.
+    """
+    p = probabilidades_pareadas(saida, comparacao, coluna)
+    return p["maior"] + p["empate"] / 2
 
 
 def resumo_ponderado(saida: pd.DataFrame, comparacao: pd.DataFrame, colunas=None) -> pd.DataFrame:
-    """Tabela por indicador: n, ausentes, média, mediana, quartis e probabilidade de superioridade."""
+    """Tabela por indicador: n, ausentes, média, mediana, chances de menor, empate e maior
+    e probabilidade de superioridade."""
     colunas = colunas or list(INDICADORES)
     linhas = []
     for coluna in colunas:
         s, c = _pesos_da_variavel(saida, comparacao, coluna)
+        p = probabilidades_pareadas(saida, comparacao, coluna)
         linha = {
             "Indicador": INDICADORES.get(coluna, coluna),
             "n saída (alunos)": s["HANDLEALUNO"].nunique(),
@@ -151,7 +173,10 @@ def resumo_ponderado(saida: pd.DataFrame, comparacao: pd.DataFrame, colunas=None
             "média comparação": np.average(c[coluna], weights=c["GRUPO_PESO"]),
             "mediana saída": quantil_ponderado(s[coluna], np.ones(len(s)), 0.5),
             "mediana comparação": quantil_ponderado(c[coluna], c["GRUPO_PESO"], 0.5),
-            "prob. superioridade": probabilidade_superioridade(saida, comparacao, coluna),
+            "P(menor)": p["menor"],
+            "P(empate)": p["empate"],
+            "P(maior)": p["maior"],
+            "prob. superioridade": p["maior"] + p["empate"] / 2,
         }
         linhas.append(linha)
     return pd.DataFrame(linhas).set_index("Indicador")
