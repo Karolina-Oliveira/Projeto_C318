@@ -200,6 +200,23 @@ O semestre que antecede a saída é marcado por **CRE baixo, frequência menor e
 
 ![Indicadores no semestre anterior à primeira saída](reports/figures/06_indicadores_semestre_anterior.png)
 
+### P5 – Trajetória dos indicadores antes da primeira saída
+
+Fonte: `notebooks/07_trajetoria.ipynb` (issue #10).
+
+Acompanhamos os **três últimos semestres cursados antes da primeira saída** (t−3, t−2 e t−1) dos mesmos 876 alunos, que são os que cursaram pelo menos três semestres antes de sair (25,6% dos alunos com saída). Um semestre trancado ou sem matrícula no meio é pulado. A referência são semestres de alunos que nunca tiveram saída, **no mesmo período e curso** em que estava o grupo com saída em cada momento.
+
+- **CRE do semestre (mediana):** 36,8 → 32,8 → 20,6. Na referência, fica entre 62,8 e 63,6.
+- **CRE acumulado (mediana):** 41,9 → 41,8 → 38,3. Na referência, entre 61,0 e 61,5.
+- **Frequência (mediana):** 88,3% → 85,5% → 81,7%. Na referência, entre 93,8% e 94,4%.
+- **Reprovações (% de semestres com pelo menos uma):** 81,0% → 87,1% → 92,3%. Na referência, entre 46,9% e 48,2%.
+- **Disciplinas com mais de 25% de faltas (% de semestres com pelo menos uma):** 28,5% → 39,8% → 54,6%. Na referência, entre 7,9% e 9,3%.
+- **Semestre sem CRE ou frequência registrados:** 1,6% → 3,0% → 19,9%. Na referência, 1,0% nos três momentos. Em t−1, nesses semestres o aluno está matriculado, mas não tem frequência nem reprovação registradas, e a mediana de disciplinas aprovadas é zero.
+
+A saída aparece como **processo**. Três semestres antes, quem vai sair já tem indicadores bem piores que os da referência, e eles continuam piorando até o último semestre, enquanto a referência fica estável. No CRE do semestre e nos semestres sem CRE ou frequência, a mudança mais forte acontece entre t−2 e t−1. Exigindo três semestres seguidos, sem trancamento no meio (588 alunos), o padrão se mantém: a mediana do CRE do semestre vai de 33,0 para 17,5. Isso é associação, não causa.
+
+![Trajetória dos indicadores antes da primeira saída](reports/figures/07_trajetoria_indicadores.png)
+
 ## Conclusões
 
 *Preenchido na issue #14: o que a análise mostra para a instituição (negócio) e o que mostra tecnicamente (dados e modelos), com as limitações do estudo.*
