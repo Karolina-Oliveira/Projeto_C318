@@ -113,6 +113,7 @@ Todas as análises usam as mesmas regras, implementadas em `src/eventos.py` e co
 - **Visão aluno-semestre:** uma linha por aluno em cada semestre. Quando o aluno tem mais de uma linha no semestre (troca de curso ou de currículo), curso, turno e indicadores vêm da linha em que ele cursou o semestre.
 - **Rótulo da modelagem:** "a primeira saída acontece no semestre seguinte" (sim/não), calculado para os semestres anteriores à primeira saída. O último semestre da base (2026/1) fica sem rótulo, porque o semestre seguinte não foi observado.
 - **Premissa do rótulo:** dentro do período da base, não ter registro de saída no semestre seguinte é tratado como "não houve saída". Quase todos os alunos que não aparecem no semestre seguinte se diplomaram, voltam depois ou têm transferência/afastamento registrado, que não conta como saída (notebook 03, seção 8).
+- **Rótulos provisórios:** no último semestre da base, a saída por troca é aceita sem que dê para ver se o aluno continuou. No semestre anterior, esses alunos têm rótulo 0, que seria 1 se a troca não tiver se concretizado. Essas 23 linhas ficam fora da modelagem (`notebooks/09_preparacao_modelagem.ipynb`, issue #12).
 
 ### Como obter
 
