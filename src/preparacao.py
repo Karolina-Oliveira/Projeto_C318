@@ -200,8 +200,17 @@ def dividir(tabela: pd.DataFrame, proporcao_teste: float = 0.2, random_state: in
 
     Usa a primeira dobra de StratifiedGroupKFold como teste: como GroupShuffleSplit, nenhum
     aluno fica nos dois conjuntos, e a proporção de positivos fica parecida nos dois.
+
+    proporcao_teste precisa ser 1/k com k inteiro de 2 em diante (0,5; 0,25; 0,2; 0,1...),
+    porque o teste é uma das k dobras. Outros valores geram erro, em vez de uma proporção
+    diferente da pedida. A divisão exata depende da versão do scikit-learn (requirements.txt).
     """
+    if not 0 < proporcao_teste <= 0.5:
+        raise ValueError(f"proporcao_teste deve estar entre 0 e 0,5; recebido {proporcao_teste}.")
     n_dobras = round(1 / proporcao_teste)
+    if abs(n_dobras * proporcao_teste - 1) > 1e-9:
+        raise ValueError(f"proporcao_teste deve ser 1/k com k inteiro (0,5; 0,25; 0,2; 0,1...); "
+                         f"recebido {proporcao_teste}, que daria {1 / n_dobras:.0%} no teste.")
     divisor = StratifiedGroupKFold(n_splits=n_dobras, shuffle=True, random_state=random_state)
     treino, teste = next(divisor.split(tabela, tabela[ROTULO], groups=tabela[GRUPO]))
     X = tabela.drop(columns=[GRUPO, "ANOSEMESTRE_ORD", "ROTULO_PROVISORIO", ROTULO])
