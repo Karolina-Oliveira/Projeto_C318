@@ -203,7 +203,10 @@ def dividir(tabela: pd.DataFrame, proporcao_teste: float = 0.2, random_state: in
 
     proporcao_teste precisa ser 1/k com k inteiro de 2 em diante (0,5; 0,25; 0,2; 0,1...),
     porque o teste é uma das k dobras. Outros valores geram erro, em vez de uma proporção
-    diferente da pedida. A divisão exata depende da versão do scikit-learn (requirements.txt).
+    diferente da pedida. 1/k é a proporção nominal: como cada aluno fica inteiro em uma dobra
+    e os alunos têm números diferentes de semestres, a proporção efetiva de exemplos no teste
+    pode ficar um pouco acima ou abaixo (o notebook 09 mostra o valor obtido).
+    A divisão exata depende da versão do scikit-learn (requirements.txt).
     """
     if not 0 < proporcao_teste <= 0.5:
         raise ValueError(f"proporcao_teste deve estar entre 0 e 0,5; recebido {proporcao_teste}.")
