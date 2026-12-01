@@ -81,7 +81,7 @@ Como o objetivo é **compreender os padrões que antecedem as saídas**, deixar 
 | ROC-AUC | Se o modelo ordena bem os casos com e sem saída, sem depender de um limiar |
 | Acurácia | Quantas classificações acertou no geral. **Enganosa** aqui, por causa do desbalanceamento |
 
-**Métrica de escolha do modelo (issue #13):** **F1 da classe positiva**, na validação cruzada do treino. Recall e precisão são reportados separadamente na leitura de negócio, e a ROC-AUC compara os modelos sem depender do limiar. Todo modelo é comparado com uma **linha de base** que sempre responde "não sai". *Proposta a confirmar na mentoria com o professor (issue #17).*
+**Métrica de escolha do modelo (issue #13):** **F1 da classe positiva**, na validação cruzada do treino. Recall e precisão são reportados separadamente na leitura de negócio, e a ROC-AUC compara os modelos sem depender do limiar. Todo modelo é comparado com uma **linha de base** que sempre responde "não sai". *Decisão do grupo, registrada com o motivo em `docs/mentorias.md` (issue #17).*
 
 ## Dados
 
@@ -178,7 +178,7 @@ A etapa de produção, que colocaria um modelo em uso, está fora do escopo.
 | Modelagem e avaliação | Comparação de modelos de classificação com validação cruzada e avaliação final no teste | #13 |
 | Resultados e apresentação | Respostas às perguntas, conclusões, limitações e apresentação | #14, #15 |
 
-As dúvidas levadas às mentorias com o professor e as decisões que mudam o projeto ficam registradas em `docs/mentorias.md` (issue #17).
+O grupo não participou das sessões de mentoria. Em `docs/mentorias.md` (issue #17) estão o motivo, como cada dúvida da pauta do projeto foi resolvida e as decisões que mudaram o projeto, com data, motivo e issue.
 
 ### Ordem de execução dos notebooks
 
