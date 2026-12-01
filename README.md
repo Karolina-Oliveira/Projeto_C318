@@ -198,7 +198,7 @@ Com `BASE_CSV_PATH` configurado e as dependências do `requirements.txt` instala
 | 10 | `09_preparacao_modelagem.ipynb` | Tabela de modelagem e divisão treino/teste por aluno | #12 |
 | 11 | `10_comparacao_modelos.ipynb` | Comparação dos modelos de classificação (P6) | #13 |
 
-O notebook 10 entra com a issue #13. Todos os outros foram executados do início ao fim com a base v7 antes desta versão do README.
+Todos foram executados do início ao fim com a base v7 antes desta versão do README.
 
 ## Resultados
 
@@ -222,7 +222,7 @@ Fonte: `notebooks/03_evento_saida.ipynb` (issue #6).
 
 - **Quantos:** 3.425 dos 7.589 alunos (45,1%) têm pelo menos um evento de saída na base. Os registros de saída feitos junto com uma troca de curso ou de currículo não contam (saída por troca, 110 aluno-semestres): em 79 o aluno continua estudando depois, e em 31, no último semestre da base, a continuidade é assumida porque ainda não dá para observá-la. Quando há troca e o aluno não cursa mais nenhum semestre, o registro conta como saída (123 aluno-semestres).
 - **Tipo da primeira saída:** desistência 61,5%, cancelamento ou desligamento 20,7% e abandono 17,8%.
-- **Quando:** 45,8% dos alunos com saída não têm, na base, o semestre imediatamente anterior à primeira saída; quase todos porque a primeira saída acontece já no primeiro semestre em que aparecem. Eles ficam fora de P4 e P5 e não geram exemplo positivo na modelagem.
+- **Quando:** 45,8% dos alunos com saída não têm, na base, o semestre imediatamente anterior à primeira saída; quase todos porque a primeira saída acontece já no primeiro semestre em que aparecem. Esses alunos não geram exemplo positivo na modelagem, que usa o semestre imediatamente anterior à saída. P4 e P5 têm critérios próprios, porque usam os últimos semestres *cursados* antes da saída, mesmo com uma lacuna no meio: P4 cobre 54,0% dos alunos com saída e P5, 25,6%.
 - **Depois da saída:** 9,7% dos alunos com saída voltam a cursar algum semestre, 4,0% têm reingresso e 3,0% se diplomam depois. 176 alunos (2,3% dos alunos da base) têm mais de um semestre com saída. Por isso o projeto fala em **evento de saída**, e não em evasão definitiva.
 
 ![Alunos com a primeira saída registrada, por semestre](reports/figures/03_primeira_saida_por_semestre.png)
@@ -271,9 +271,9 @@ As medianas e os percentuais de reprovações e faltas usam só os semestres com
 - **Frequência (mediana):** 88,3% → 85,5% → 81,7%. Na referência, entre 93,8% e 94,4%.
 - **Reprovações (% dos semestres com notas que têm pelo menos uma):** 81,0% → 87,1% → 92,3%. Na referência, entre 46,9% e 48,2%.
 - **Disciplinas com mais de 25% de faltas (% dos semestres com notas que têm pelo menos uma):** 28,5% → 39,8% → 54,6%. Na referência, entre 7,9% e 9,3%.
-- **Semestre sem CRE ou frequência registrados:** 1,6% → 3,0% → 19,9%. Na referência, 1,0% nos três momentos. Em t−1, nenhum desses semestres tem frequência registrada e 94,3% não têm CRE do semestre. O aluno está matriculado, mas a mediana de disciplinas aprovadas é zero, e as reprovações aparecem como zero em todos eles (o campo vem preenchido com zero, então a base não mostra se houve reprovação).
+- **Semestre sem notas (sem CRE do semestre, CRE acumulado ou frequência registrados):** 1,6% → 3,0% → 19,9%. Na referência, 1,0% nos três momentos. Em t−1, nenhum desses semestres tem frequência registrada e 94,3% não têm CRE do semestre. O aluno está matriculado, mas a mediana de disciplinas aprovadas é zero, e as reprovações aparecem como zero em todos eles (o campo vem preenchido com zero, então a base não mostra se houve reprovação).
 
-A saída aparece como **processo**. Três semestres antes, quem vai sair já tem indicadores bem piores que os da referência, e eles continuam piorando até o último semestre, enquanto a referência fica estável. No CRE do semestre e nos semestres sem CRE ou frequência, a mudança mais forte acontece entre t−2 e t−1. Exigindo três semestres seguidos, sem trancamento no meio (588 alunos), o padrão se mantém: a mediana do CRE do semestre vai de 33,0 para 17,5. O mesmo acontece só com os 676 alunos que têm CRE e frequência registrados nos três momentos, isto é, o mesmo grupo em todos: o CRE do semestre vai de 34,9 para 20,6, e os semestres com disciplinas com mais de 25% de faltas, de 30,0% para 54,3%. Assim, o padrão de piora se mantém ao acompanhar o mesmo grupo de alunos nos três momentos. Isso é associação, não causa.
+A saída aparece como **processo**. Três semestres antes, quem vai sair já tem indicadores bem piores que os da referência, e eles continuam piorando até o último semestre, enquanto a referência fica estável. No CRE do semestre e nos semestres sem notas, a mudança mais forte acontece entre t−2 e t−1. Exigindo três semestres seguidos, sem trancamento no meio (588 alunos), o padrão se mantém: a mediana do CRE do semestre vai de 33,0 para 17,5. O mesmo acontece só com os 676 alunos que têm CRE e frequência registrados nos três momentos, isto é, o mesmo grupo em todos: o CRE do semestre vai de 34,9 para 20,6, e os semestres com disciplinas com mais de 25% de faltas, de 30,0% para 54,3%. Assim, o padrão de piora se mantém ao acompanhar o mesmo grupo de alunos nos três momentos. Isso é associação, não causa.
 
 ![Trajetória dos indicadores antes da primeira saída](reports/figures/07_trajetoria_indicadores.png)
 
@@ -283,7 +283,25 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 
 **Preparação (#12):** a tabela de modelagem tem 39.886 aluno-semestres cursados de 5.693 alunos, dos quais 3,64% antecedem uma saída. São 34 variáveis sem informação do futuro (18 numéricas, 5 binárias e 11 de curso). A divisão é por aluno: treino com 31.908 exemplos e teste com 7.978, com 3,64% e 3,65% de positivos e nenhum aluno nos dois conjuntos.
 
-*Comparação dos modelos: a preencher com os resultados da issue #13.*
+**Comparação (#13):** quatro modelos, escolhidos pelo F1 da classe positiva na validação cruzada do treino, com cinco dobras por aluno. A imputação e a padronização ficam dentro do pipeline, e o teste só entra na avaliação final. A regressão logística e a árvore usam pesos de classe balanceados; o KNN não aceita pesos de classe.
+
+| Modelo | Hiperparâmetros escolhidos | F1 na validação | F1 no treino | F1 no teste | Recall no teste | Precisão no teste | ROC-AUC no teste |
+|---|---|---|---|---|---|---|---|
+| Linha de base ("não sai") | — | 0,000 | 0,000 | 0,000 | 0,000 | 0,000 | 0,500 |
+| **Regressão logística** | C = 0,1 | **0,258** | 0,259 | **0,267** | 0,876 | 0,157 | **0,911** |
+| Árvore de decisão | profundidade 3, mínimo de 100 por folha | 0,249 | 0,259 | 0,254 | 0,821 | 0,150 | 0,877 |
+| KNN | k = 5 | 0,248 | 0,390 | 0,204 | 0,134 | 0,429 | 0,746 |
+
+- **Modelo escolhido: regressão logística**, com o maior F1 na validação. No teste, de cada 100 semestres que antecedem uma saída, ela aponta cerca de 88; de cada 100 semestres que aponta, cerca de 16 antecedem uma saída de fato. A árvore fica perto dela.
+- **Treino × teste:** na regressão logística e na árvore, o F1 do treino e o do teste são praticamente iguais. O KNN cai de 0,390 para 0,204 no F1 e de 0,973 para 0,746 na ROC-AUC, sinal de sobreajuste.
+- **Grade de hiperparâmetros:** os valores escolhidos ficaram no limite da grade testada (C = 0,1, profundidade 3 com mínimo de 100 por folha, k = 5). Uma grade mais ampla poderia mudar um pouco os resultados.
+- **Variáveis:** na regressão logística, os maiores coeficientes positivos (associados a maior escore de saída) são semestre sem notas, curso TGT, semestre anterior não cursado e disciplinas matriculadas; os maiores negativos são disciplinas aprovadas no semestre, curso GEE, período do curso e os cursos GET, GES e GEC. Na árvore, disciplinas aprovadas no semestre concentra 0,81 da importância, seguida da proporção de obrigatórias concluídas. O sinal positivo de disciplinas matriculadas deve ser lido junto com o de aprovadas: com o mesmo número de aprovadas, mais matrículas significam mais disciplinas sem aprovação. Indicadores correlacionados dividem o peso entre si (#11); por isso, o CRE do semestre fora dos maiores coeficientes não quer dizer que ele não se associe à saída (P4 e P5).
+
+![Matrizes de confusão no teste](reports/figures/10_matrizes_confusao.png)
+
+![Coeficientes da regressão logística e importância da árvore](reports/figures/10_importancia_variaveis.png)
+
+São associações nesta base, não causas. O modelo não é um sistema de previsão para alunos reais: com precisão de 16%, a maior parte dos semestres apontados não antecede uma saída.
 
 ## Conclusões
 
@@ -291,7 +309,7 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 
 1. **A saída é frequente e se concentra no começo.** 45,1% dos alunos da base têm pelo menos um evento de saída, e quase metade deles (45,8%) não tem na base o semestre imediatamente anterior à primeira saída, quase sempre porque sai já no primeiro semestre em que aparece. Para quase todo esse grupo, a base não tem histórico acadêmico antes da saída: o início do curso é o momento em que os registros menos ajudam a entender a saída.
 2. **Para quem cursa antes de sair, a saída aparece como processo.** Três semestres antes, CRE, frequência e reprovações já são bem piores que os de colegas do mesmo período e curso, e pioram até o último semestre (P5). No semestre anterior à saída, a mediana do CRE do semestre é 21,3, contra 63,0 entre os colegas (P4). Esses sinais estão em dados que a instituição já registra.
-3. **Matrícula sem notas é um sinal próprio.** No último semestre antes da saída, 19,9% dos alunos estão matriculados sem CRE ou frequência registrados, contra 1,0% na referência (P5).
+3. **Matrícula sem notas é um sinal próprio.** No último semestre antes da saída, 19,9% dos alunos estão matriculados sem CRE do semestre, CRE acumulado ou frequência registrados, contra 1,0% na referência (P5).
 4. **Há grupos com proporção maior de saída**, como os cursos superiores de tecnologia e o turno noturno (P3). As diferenças não são ajustadas umas pelas outras e não indicam causa.
 5. **Evento de saída não é evasão definitiva:** cerca de 1 em cada 10 alunos com saída volta a cursar depois (P2).
 
@@ -301,7 +319,7 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 2. **Dados desbalanceados:** só 3,64% dos aluno-semestres antecedem uma saída. A escolha do modelo usa F1 da classe positiva, recall e precisão, com uma linha de base que sempre responde "não sai", porque a acurácia seria enganosa.
 3. **Sem vazamento:** a tabela de modelagem só usa informação disponível até o semestre, a divisão treino/teste é por aluno e a imputação dos ausentes é feita dentro do pipeline, só com o treino.
 4. **Variáveis candidatas:** CRE do semestre, CRE acumulado, frequência, disciplinas com mais de 25% de faltas, reprovações e semestre sem notas são as que mais separam quem sai de quem não sai em P4 e P5. Na correlação de Spearman entre os indicadores (`notebooks/08_correlacao.ipynb`, issue #11), seis pares têm |ρ| ≥ 0,7. Os mais fortes são CRE acumulado × mediana acumulada das notas (0,961) e obrigatórias concluídas × período do curso (0,945), e CRE do semestre × disciplinas reprovadas no semestre chega a −0,837: são indicadores que carregam informação parecida e pedem cuidado ao interpretar os coeficientes dos modelos. Com a saída no semestre seguinte, nenhum indicador sozinho tem associação forte (a maior, em módulo, é de disciplinas aprovadas no semestre, −0,238).
-5. **Modelos:** *a preencher com os resultados da issue #13.*
+5. **Modelos:** a regressão logística foi a escolhida (no teste, F1 de 0,267, recall de 0,876, precisão de 0,157 e ROC-AUC de 0,911) e supera com folga a linha de base. A precisão baixa mostra que os indicadores acadêmicos ajudam a separar os grupos, mas ainda apontam muitos semestres que não antecedem uma saída. A árvore fica próxima, e o KNN mostra sobreajuste (F1 de 0,390 no treino e 0,204 no teste). As variáveis que mais pesam (disciplinas aprovadas, semestre sem notas, semestre anterior não cursado e curso) são coerentes com o que P3 a P5 mostraram.
 
 ### Limitações
 
@@ -311,7 +329,7 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 - **Composição dos primeiros anos:** de 2009 a 2013 a base só tem alunos dos primeiros períodos.
 - **Turmas recentes:** tiveram menos tempo de acompanhamento e, por isso, menos saídas registradas. As 23 linhas de rótulo provisório de 2025/2 ficam fora da modelagem.
 - **Uma só instituição**, com cursos de tamanhos e idades diferentes; os resultados descrevem esta base.
-- **Quem não tem o semestre anterior à primeira saída na base** (45,8% dos alunos com saída, quase todos por sair no primeiro semestre em que aparecem) fica fora de P4 e P5 e não gera exemplo positivo na modelagem, e P5 só cobre os 25,6% que cursaram pelo menos três semestres antes de sair.
+- **Cobertura de P4, P5 e da modelagem:** 45,8% dos alunos com saída não têm na base o semestre imediatamente anterior à primeira saída (quase todos por sair no primeiro semestre em que aparecem) e não geram exemplo positivo na modelagem. P4 e P5 usam os últimos semestres cursados antes da saída e cobrem 54,0% (quem cursou pelo menos um semestre antes e tem colegas no mesmo semestre e curso) e 25,6% (quem cursou pelo menos três) dos alunos com saída.
 - **Pontos sem confirmação da fonte:** o critério de reprovação em atividades complementares, o significado de `PERIODO = 0` fora do aluno especial e se estudos externos entram no `APROVEIT`.
 - **Associação, não causa:** todas as comparações mostram o que aparece junto com a saída, não o que a provoca.
 
