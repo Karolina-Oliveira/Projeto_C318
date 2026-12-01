@@ -20,7 +20,7 @@ A pauta é a da seção 5.2 do guia do projeto. A coluna "Onde está" indica a i
 |---|---|---|
 | O foco em análise exploratória, com modelagem como etapa final, atende ao escopo? | As duas partes fazem parte da entrega: a análise exploratória responde P1 a P5 e a classificação supervisionada responde P6. | README, Enquadramento (#4) |
 | "Análise exploratória + classificação supervisionada" é um enquadramento adequado? | Mantivemos os dois, justificando a classificação com os três elementos vistos em aula: existe um padrão, ele não é descrito por uma fórmula exata e há dados. | README, Enquadramento (#4) |
-| O vídeo tem duração máxima ou estrutura obrigatória? A documentação pode ser o README? | Seguimos o enunciado da disciplina; a documentação é o README do repositório. | #15 |
+| O vídeo tem duração máxima ou estrutura obrigatória? A documentação pode ser o README? | A documentação é o README do repositório. Duração, estrutura e data do vídeo **ainda não foram confirmadas** e seguem como pendência na #15. | #15 |
 
 ### Dados e definições
 
@@ -53,7 +53,7 @@ A pauta é a da seção 5.2 do guia do projeto. A coluna "Onde está" indica a i
 |---|---|---|
 | O rótulo "primeira saída no semestre seguinte" está bem definido? | Sim, para semestres cursados antes da primeira saída. Os rótulos que ainda dependem de semestres futuros ficam fora. | `notebooks/09_preparacao_modelagem.ipynb` (#12) |
 | Dividir por aluno ou por tempo? | Por aluno, como no TCC. A divisão por tempo deixaria o teste com os semestres mais recentes, que ainda têm pouca saída registrada. | `notebooks/09_preparacao_modelagem.ipynb` (#12) |
-| `class_weight="balanced"` basta para o desbalanceamento? | Sim, sem reamostragem, para manter os modelos próximos do que foi visto em aula. | `notebooks/10_comparacao_modelos.ipynb` (#13) |
+| `class_weight="balanced"` basta para o desbalanceamento? | Sim, sem reamostragem, para manter os modelos próximos do que foi visto em aula. Os pesos balanceados valem para a regressão logística e a árvore de decisão; o KNN não aceita pesos de classe e ficou sem esse ajuste. | `notebooks/10_comparacao_modelos.ipynb` (#13) |
 | Qual métrica priorizar? | F1 da classe positiva na validação cruzada do treino, com recall e precisão reportados separadamente e a ROC-AUC como apoio. O TCC usou métricas próprias para classes raras; aqui ficamos com as métricas vistas em aula. | README, Métricas técnicas e de negócio (#4 e #13) |
 | Quantos modelos comparar? | Regressão logística, árvore de decisão e KNN, contra uma linha de base que sempre responde "não sai". | `notebooks/10_comparacao_modelos.ipynb` (#13) |
 
@@ -72,7 +72,7 @@ Decisões que mudaram o projeto, na ordem em que foram fechadas. A data é a do 
 |---|---|---|---|
 | 25/11/2026 | O projeto combina análise exploratória (P1 a P5) e classificação supervisionada (P6). | O escopo pede análise e modelagem; a análise exploratória é o foco e a modelagem fecha o trabalho. | #4 |
 | 25/11/2026 | Métrica de escolha do modelo: F1 da classe positiva. | A base é desbalanceada, deixar de identificar saídas é o erro mais custoso, e um modelo que aponta quase tudo também não ajuda. | #4 |
-| 26/11/2026 | Evento de saída = desistência, abandono, cancelamento ou desligamento, sem as saídas por troca de curso ou de currículo. | O registro de saída que acompanha uma troca não representa saída quando o aluno continua estudando. | #6 |
+| 26/11/2026 | Evento de saída = desistência, abandono, cancelamento ou desligamento. A saída registrada junto com uma troca de curso ou de currículo não conta quando o aluno continua estudando em algum semestre posterior (no último semestre da base, em que a continuidade ainda não pode ser observada, basta a troca); sem continuidade, conta como saída. | O registro de saída que acompanha uma troca não representa saída quando o aluno continua estudando. | #6 |
 | 26/11/2026 | Aluno especial fora de todas as análises. | Não faz parte da graduação regular. | #6 |
 | 29/11/2026 | Comparação do semestre anterior à saída dentro do mesmo semestre e curso, sem ponderar pelo período curricular. | Manter a análise simples; registrado como limitação. | #9 |
 | 30/11/2026 | Exemplos da modelagem: semestres cursados antes da primeira saída; divisão por aluno; rótulos provisórios fora. | Evitar vazamento de informação do futuro e do mesmo aluno entre treino e teste. | #12 |
