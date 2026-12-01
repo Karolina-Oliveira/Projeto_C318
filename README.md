@@ -220,9 +220,9 @@ Fontes: `notebooks/02_qualidade_dados.ipynb` (issue #5), `notebooks/03_evento_sa
 
 Fonte: `notebooks/03_evento_saida.ipynb` (issue #6).
 
-- **Quantos:** 3.425 dos 7.589 alunos (45,1%) têm pelo menos um evento de saída na base. Os registros de saída feitos junto com uma troca de curso ou de currículo, quando o aluno continua estudando, não contam (são 110 aluno-semestres).
+- **Quantos:** 3.425 dos 7.589 alunos (45,1%) têm pelo menos um evento de saída na base. Os registros de saída feitos junto com uma troca de curso ou de currículo não contam (saída por troca, 110 aluno-semestres): em 79 o aluno continua estudando depois, e em 31, no último semestre da base, a continuidade é assumida porque ainda não dá para observá-la. Quando há troca e o aluno não cursa mais nenhum semestre, o registro conta como saída (123 aluno-semestres).
 - **Tipo da primeira saída:** desistência 61,5%, cancelamento ou desligamento 20,7% e abandono 17,8%.
-- **Quando:** 45,8% dos alunos com saída têm a primeira saída já no primeiro semestre em que aparecem na base. Para eles, não há semestre anterior para comparar, e eles ficam fora de P4, P5 e da modelagem.
+- **Quando:** 45,8% dos alunos com saída não têm, na base, o semestre imediatamente anterior à primeira saída; quase todos porque a primeira saída acontece já no primeiro semestre em que aparecem. Eles ficam fora de P4 e P5 e não geram exemplo positivo na modelagem.
 - **Depois da saída:** 9,7% dos alunos com saída voltam a cursar algum semestre, 4,0% têm reingresso e 3,0% se diplomam depois. 176 alunos (2,3% dos alunos da base) têm mais de um semestre com saída. Por isso o projeto fala em **evento de saída**, e não em evasão definitiva.
 
 ![Alunos com a primeira saída registrada, por semestre](reports/figures/03_primeira_saida_por_semestre.png)
@@ -245,7 +245,7 @@ O teste qui-quadrado deu p-valor abaixo de 0,001 nas quatro variáveis, mas é e
 
 Fonte: `notebooks/06_semestre_anterior_saida.ipynb` (issue #9).
 
-Comparamos o **último semestre cursado antes da primeira saída** com os semestres de **colegas do mesmo semestre e curso** que ainda não tinham tido saída naquele momento. A comparação vale para os 1.850 alunos com saída que cursaram pelo menos um semestre antes de sair (54,0% dos alunos com saída); os demais saíram já no primeiro semestre em que aparecem na base.
+Comparamos o **último semestre cursado antes da primeira saída** com os semestres de **colegas do mesmo semestre e curso** que ainda não tinham tido saída naquele momento. A comparação vale para os 1.850 alunos com saída que cursaram pelo menos um semestre antes de sair e têm colegas no mesmo semestre e curso (54,0% dos alunos com saída). Dos demais, quase todos tiveram a primeira saída já no primeiro semestre em que aparecem na base; os outros não têm semestre cursado antes da saída ou não têm colegas no mesmo semestre e curso.
 
 - **CRE do semestre:** mediana 21,3 antes da saída, contra 63,0 entre os colegas. Comparado com um colega, o aluno que depois sai tem 86% de chance de ter CRE estritamente menor (os empates são 0,4% das comparações).
 - **CRE acumulado:** mediana 31,7 contra 60,8 (84% de chance de ser estritamente menor; empates abaixo de 0,1%).
@@ -271,7 +271,7 @@ As medianas e os percentuais de reprovações e faltas usam só os semestres com
 - **Frequência (mediana):** 88,3% → 85,5% → 81,7%. Na referência, entre 93,8% e 94,4%.
 - **Reprovações (% dos semestres com notas que têm pelo menos uma):** 81,0% → 87,1% → 92,3%. Na referência, entre 46,9% e 48,2%.
 - **Disciplinas com mais de 25% de faltas (% dos semestres com notas que têm pelo menos uma):** 28,5% → 39,8% → 54,6%. Na referência, entre 7,9% e 9,3%.
-- **Semestre sem CRE ou frequência registrados:** 1,6% → 3,0% → 19,9%. Na referência, 1,0% nos três momentos. Em t−1, nesses semestres o aluno está matriculado, mas não tem frequência nem reprovação registradas, e a mediana de disciplinas aprovadas é zero.
+- **Semestre sem CRE ou frequência registrados:** 1,6% → 3,0% → 19,9%. Na referência, 1,0% nos três momentos. Em t−1, nenhum desses semestres tem frequência registrada e 94,3% não têm CRE do semestre. O aluno está matriculado, mas a mediana de disciplinas aprovadas é zero, e as reprovações aparecem como zero em todos eles (o campo vem preenchido com zero, então a base não mostra se houve reprovação).
 
 A saída aparece como **processo**. Três semestres antes, quem vai sair já tem indicadores bem piores que os da referência, e eles continuam piorando até o último semestre, enquanto a referência fica estável. No CRE do semestre e nos semestres sem CRE ou frequência, a mudança mais forte acontece entre t−2 e t−1. Exigindo três semestres seguidos, sem trancamento no meio (588 alunos), o padrão se mantém: a mediana do CRE do semestre vai de 33,0 para 17,5. O mesmo acontece só com os 676 alunos que têm CRE e frequência registrados nos três momentos, isto é, o mesmo grupo em todos: o CRE do semestre vai de 34,9 para 20,6, e os semestres com disciplinas com mais de 25% de faltas, de 30,0% para 54,3%. Assim, o padrão de piora se mantém ao acompanhar o mesmo grupo de alunos nos três momentos. Isso é associação, não causa.
 
@@ -289,9 +289,9 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 
 ### Para a instituição
 
-1. **A saída é frequente e se concentra no começo.** 45,1% dos alunos da base têm pelo menos um evento de saída, e quase metade deles (45,8%) sai já no primeiro semestre em que aparece. Para esse grupo, a base não tem histórico acadêmico anterior: o início do curso é o momento em que os registros menos ajudam a entender a saída.
+1. **A saída é frequente e se concentra no começo.** 45,1% dos alunos da base têm pelo menos um evento de saída, e quase metade deles (45,8%) não tem na base o semestre imediatamente anterior à primeira saída, quase sempre porque sai já no primeiro semestre em que aparece. Para quase todo esse grupo, a base não tem histórico acadêmico antes da saída: o início do curso é o momento em que os registros menos ajudam a entender a saída.
 2. **Para quem cursa antes de sair, a saída aparece como processo.** Três semestres antes, CRE, frequência e reprovações já são bem piores que os de colegas do mesmo período e curso, e pioram até o último semestre (P5). No semestre anterior à saída, a mediana do CRE do semestre é 21,3, contra 63,0 entre os colegas (P4). Esses sinais estão em dados que a instituição já registra.
-3. **Matrícula sem notas é um sinal próprio.** No último semestre antes da saída, 19,9% dos alunos estão matriculados sem CRE nem frequência registrados, contra 1,0% na referência (P5).
+3. **Matrícula sem notas é um sinal próprio.** No último semestre antes da saída, 19,9% dos alunos estão matriculados sem CRE ou frequência registrados, contra 1,0% na referência (P5).
 4. **Há grupos com proporção maior de saída**, como os cursos superiores de tecnologia e o turno noturno (P3). As diferenças não são ajustadas umas pelas outras e não indicam causa.
 5. **Evento de saída não é evasão definitiva:** cerca de 1 em cada 10 alunos com saída volta a cursar depois (P2).
 
@@ -311,7 +311,7 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 - **Composição dos primeiros anos:** de 2009 a 2013 a base só tem alunos dos primeiros períodos.
 - **Turmas recentes:** tiveram menos tempo de acompanhamento e, por isso, menos saídas registradas. As 23 linhas de rótulo provisório de 2025/2 ficam fora da modelagem.
 - **Uma só instituição**, com cursos de tamanhos e idades diferentes; os resultados descrevem esta base.
-- **Quem sai no primeiro semestre em que aparece** (45,8% dos alunos com saída) fica fora de P4, P5 e da modelagem, e P5 só cobre os 25,6% que cursaram pelo menos três semestres antes de sair.
+- **Quem não tem o semestre anterior à primeira saída na base** (45,8% dos alunos com saída, quase todos por sair no primeiro semestre em que aparecem) fica fora de P4 e P5 e não gera exemplo positivo na modelagem, e P5 só cobre os 25,6% que cursaram pelo menos três semestres antes de sair.
 - **Pontos sem confirmação da fonte:** o critério de reprovação em atividades complementares, o significado de `PERIODO = 0` fora do aluno especial e se estudos externos entram no `APROVEIT`.
 - **Associação, não causa:** todas as comparações mostram o que aparece junto com a saída, não o que a provoca.
 
