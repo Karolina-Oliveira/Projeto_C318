@@ -198,7 +198,7 @@ Com `BASE_CSV_PATH` configurado e as dependências do `requirements.txt` instala
 | 10 | `09_preparacao_modelagem.ipynb` | Tabela de modelagem e divisão treino/teste por aluno | #12 |
 | 11 | `10_comparacao_modelos.ipynb` | Comparação dos modelos de classificação (P6) | #13 |
 
-Os notebooks 08 e 10 entram com as issues #11 e #13. Todos os outros foram executados do início ao fim com a base v7 antes desta versão do README.
+O notebook 10 entra com a issue #13. Todos os outros foram executados do início ao fim com a base v7 antes desta versão do README.
 
 ## Resultados
 
@@ -300,7 +300,7 @@ Fontes: `notebooks/09_preparacao_modelagem.ipynb` (issue #12) e `notebooks/10_co
 1. **As definições mudam os números.** Tratar como saída o registro feito junto com uma troca de curso contaria como evasão quem continuou estudando; por isso a saída por troca é separada, e as análises usam a visão aluno-semestre e a primeira saída.
 2. **Dados desbalanceados:** só 3,64% dos aluno-semestres antecedem uma saída. A escolha do modelo usa F1 da classe positiva, recall e precisão, com uma linha de base que sempre responde "não sai", porque a acurácia seria enganosa.
 3. **Sem vazamento:** a tabela de modelagem só usa informação disponível até o semestre, a divisão treino/teste é por aluno e a imputação dos ausentes é feita dentro do pipeline, só com o treino.
-4. **Variáveis candidatas:** CRE do semestre, CRE acumulado, frequência, disciplinas com mais de 25% de faltas, reprovações e semestre sem notas são as que mais separam quem sai de quem não sai em P4 e P5. Vários pares de variáveis numéricas são muito correlacionados (|r| > 0,8), o que é tratado na issue #11.
+4. **Variáveis candidatas:** CRE do semestre, CRE acumulado, frequência, disciplinas com mais de 25% de faltas, reprovações e semestre sem notas são as que mais separam quem sai de quem não sai em P4 e P5. Na correlação de Spearman entre os indicadores (`notebooks/08_correlacao.ipynb`, issue #11), seis pares têm |ρ| ≥ 0,7. Os mais fortes são CRE acumulado × mediana acumulada das notas (0,961) e obrigatórias concluídas × período do curso (0,945), e CRE do semestre × disciplinas reprovadas no semestre chega a −0,837: são indicadores que carregam informação parecida e pedem cuidado ao interpretar os coeficientes dos modelos. Com a saída no semestre seguinte, nenhum indicador sozinho tem associação forte (a maior, em módulo, é de disciplinas aprovadas no semestre, −0,238).
 5. **Modelos:** *a preencher com os resultados da issue #13.*
 
 ### Limitações
