@@ -3,19 +3,19 @@
 | Modelo | Conjunto | Acurácia | Precisão | Recall | F1 | ROC-AUC |
 | --- | --- | --- | --- | --- | --- | --- |
 | Dummy | Treino | 0.964 | 0.0 | 0.0 | 0.0 | 0.5 |
-| Dummy | Teste | 0.964 | 0.0 | 0.0 | 0.0 | 0.5 |
-| Regressão logística | Treino | 0.823 | 0.153 | 0.85 | 0.259 | 0.913 |
-| Regressão logística | Teste | 0.824 | 0.157 | 0.876 | 0.267 | 0.911 |
-| Árvore de decisão | Treino | 0.827 | 0.153 | 0.832 | 0.259 | 0.888 |
-| Árvore de decisão | Teste | 0.824 | 0.15 | 0.821 | 0.254 | 0.877 |
-| KNN | Treino | 0.97 | 0.723 | 0.267 | 0.39 | 0.973 |
-| KNN | Teste | 0.962 | 0.429 | 0.134 | 0.204 | 0.746 |
+| Dummy | Teste | 0.961 | 0.0 | 0.0 | 0.0 | 0.5 |
+| Regressão logística | Treino | 0.824 | 0.152 | 0.853 | 0.258 | 0.913 |
+| Regressão logística | Teste | 0.824 | 0.161 | 0.842 | 0.27 | 0.91 |
+| Árvore de decisão | Treino | 0.823 | 0.16 | 0.927 | 0.273 | 0.938 |
+| Árvore de decisão | Teste | 0.819 | 0.156 | 0.832 | 0.262 | 0.863 |
+| KNN | Treino | 0.97 | 0.721 | 0.264 | 0.386 | 0.973 |
+| KNN | Teste | 0.961 | 0.505 | 0.182 | 0.267 | 0.768 |
 
 # Seleção no treino
 
 | Modelo | F1 médio na validação | Parâmetros |
 | --- | --- | --- |
 | Dummy | 0.0 | {} |
-| Regressão logística | 0.258 | {'clf__C': 0.1} |
-| Árvore de decisão | 0.249 | {'clf__max_depth': 3, 'clf__min_samples_leaf': 100} |
-| KNN | 0.248 | {'clf__n_neighbors': 5} |
+| Regressão logística | 0.257 | {'clf__C': 10} |
+| Árvore de decisão | 0.247 | {'clf__max_depth': 8, 'clf__min_samples_leaf': 20} |
+| KNN | 0.235 | {'clf__n_neighbors': 5} |
